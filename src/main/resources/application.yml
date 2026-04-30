@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: limit-service
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/limitdb
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.xml
+  
+server:
+  port: 8083
+  servlet:
+    context-path: /api
+
+limit:
+  default: 100000.00
+  reservation-timeout-minutes: 30
+
+logging:
+  level:
+    com.task8.limit: DEBUG
+    org.hibernate.SQL: DEBUG
